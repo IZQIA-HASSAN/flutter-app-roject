@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../routes/app_routes.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -6,78 +7,66 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Profile"),
-        backgroundColor: const Color.fromARGB(255, 6, 138, 116),
-      ),
-      body: Container(
-        width: double.infinity,
-        height: double.infinity,
+      appBar: AppBar(title: const Text("Profile")),
+      body: Padding(
         padding: const EdgeInsets.all(24),
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/images/medical_bg.png'),
-            fit: BoxFit.cover,
-            opacity: 0.05, // subtle background
-          ),
-        ),
         child: Column(
           children: [
-            // Profile Image
             CircleAvatar(
               radius: 60,
-              backgroundImage: const AssetImage('assets/images/profile.png'),
-              backgroundColor: Colors.green[100],
+              backgroundImage: AssetImage('assets/images/profile.png'),
             ),
-            const SizedBox(height: 16),
-
-            // User Info
+            const SizedBox(height: 20),
             const Text(
-              "Guest User",
+              'John Doe',
               style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: Color.fromARGB(255, 6, 138, 116),
-              ),
+                  fontSize: 22,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.green),
             ),
-            const SizedBox(height: 4),
-            const Text(
-              "johndoe@example.com",
-              style: TextStyle(fontSize: 16, color: Colors.black54),
-            ),
-            const SizedBox(height: 24),
-
-            // Settings
-            Card(
-              elevation: 6,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
-              child: ListTile(
-                leading: const Icon(Icons.settings,
-                    color: Color.fromARGB(255, 6, 138, 116)),
-                title: const Text("Settings"),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {},
+            const SizedBox(height: 10),
+            const Text('johndoe@example.com', style: TextStyle(fontSize: 16)),
+            const SizedBox(height: 30),
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pushNamed(context, AppRoutes.settings);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.green[800],
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12)),
               ),
-            ),
-
-            const SizedBox(height: 12),
-
-            // Logout
-            Card(
-              elevation: 6,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
-              child: ListTile(
-                leading: const Icon(Icons.logout,
-                    color: Color.fromARGB(255, 6, 138, 116)),
-                title: const Text("Logout"),
-                trailing: const Icon(Icons.arrow_forward_ios),
-                onTap: () {},
-              ),
+              child: const Text('Settings', style: TextStyle(fontSize: 16)),
             ),
           ],
         ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        selectedItemColor: Colors.green[900],
+        unselectedItemColor: Colors.green[300],
+        currentIndex: 2,
+        onTap: (index) {
+          switch (index) {
+            case 0:
+              Navigator.pushNamed(context, AppRoutes.home);
+              break;
+            case 1:
+              Navigator.pushNamed(context, AppRoutes.history);
+              break;
+            case 3:
+              Navigator.pushNamed(context, AppRoutes.settings);
+              break;
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
+          BottomNavigationBarItem(icon: Icon(Icons.history), label: 'History'),
+          BottomNavigationBarItem(icon: Icon(Icons.person), label: 'Profile'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.settings), label: 'Settings'),
+        ],
       ),
     );
   }
